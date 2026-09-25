@@ -79,9 +79,9 @@ abstract class _$OpenPrintTagMainDataCWProxy {
 
   OpenPrintTagMainData filamentDiameter(num? filamentDiameter);
 
-  OpenPrintTagMainData shoreHardnessA(int? shoreHardnessA);
+  OpenPrintTagMainData hardnessShoreA(int? hardnessShoreA);
 
-  OpenPrintTagMainData shoreHardnessD(int? shoreHardnessD);
+  OpenPrintTagMainData hardnessShoreD(int? hardnessShoreD);
 
   OpenPrintTagMainData minNozzleDiameter(num? minNozzleDiameter);
 
@@ -170,8 +170,8 @@ abstract class _$OpenPrintTagMainDataCWProxy {
     List<MaterialCertificationsEnum>? certifications,
     num? density,
     num? filamentDiameter,
-    int? shoreHardnessA,
-    int? shoreHardnessD,
+    int? hardnessShoreA,
+    int? hardnessShoreD,
     num? minNozzleDiameter,
     int? minPrintTemperature,
     int? maxPrintTemperature,
@@ -345,12 +345,12 @@ class _$OpenPrintTagMainDataCWProxyImpl
       call(filamentDiameter: filamentDiameter);
 
   @override
-  OpenPrintTagMainData shoreHardnessA(int? shoreHardnessA) =>
-      call(shoreHardnessA: shoreHardnessA);
+  OpenPrintTagMainData hardnessShoreA(int? hardnessShoreA) =>
+      call(hardnessShoreA: hardnessShoreA);
 
   @override
-  OpenPrintTagMainData shoreHardnessD(int? shoreHardnessD) =>
-      call(shoreHardnessD: shoreHardnessD);
+  OpenPrintTagMainData hardnessShoreD(int? hardnessShoreD) =>
+      call(hardnessShoreD: hardnessShoreD);
 
   @override
   OpenPrintTagMainData minNozzleDiameter(num? minNozzleDiameter) =>
@@ -481,8 +481,8 @@ class _$OpenPrintTagMainDataCWProxyImpl
     Object? certifications = const $CopyWithPlaceholder(),
     Object? density = const $CopyWithPlaceholder(),
     Object? filamentDiameter = const $CopyWithPlaceholder(),
-    Object? shoreHardnessA = const $CopyWithPlaceholder(),
-    Object? shoreHardnessD = const $CopyWithPlaceholder(),
+    Object? hardnessShoreA = const $CopyWithPlaceholder(),
+    Object? hardnessShoreD = const $CopyWithPlaceholder(),
     Object? minNozzleDiameter = const $CopyWithPlaceholder(),
     Object? minPrintTemperature = const $CopyWithPlaceholder(),
     Object? maxPrintTemperature = const $CopyWithPlaceholder(),
@@ -651,14 +651,14 @@ class _$OpenPrintTagMainDataCWProxyImpl
           ? _value.filamentDiameter
           // ignore: cast_nullable_to_non_nullable
           : filamentDiameter as num?,
-      shoreHardnessA: shoreHardnessA == const $CopyWithPlaceholder()
-          ? _value.shoreHardnessA
+      hardnessShoreA: hardnessShoreA == const $CopyWithPlaceholder()
+          ? _value.hardnessShoreA
           // ignore: cast_nullable_to_non_nullable
-          : shoreHardnessA as int?,
-      shoreHardnessD: shoreHardnessD == const $CopyWithPlaceholder()
-          ? _value.shoreHardnessD
+          : hardnessShoreA as int?,
+      hardnessShoreD: hardnessShoreD == const $CopyWithPlaceholder()
+          ? _value.hardnessShoreD
           // ignore: cast_nullable_to_non_nullable
-          : shoreHardnessD as int?,
+          : hardnessShoreD as int?,
       minNozzleDiameter: minNozzleDiameter == const $CopyWithPlaceholder()
           ? _value.minNozzleDiameter
           // ignore: cast_nullable_to_non_nullable
@@ -828,8 +828,8 @@ OpenPrintTagMainData _$OpenPrintTagMainDataFromJson(
       .toList(),
   density: json['density'] as num?,
   filamentDiameter: json['filament_diameter'] as num?,
-  shoreHardnessA: (json['shore_hardness_a'] as num?)?.toInt(),
-  shoreHardnessD: (json['shore_hardness_d'] as num?)?.toInt(),
+  hardnessShoreA: (json['hardness_shore_a'] as num?)?.toInt(),
+  hardnessShoreD: (json['hardness_shore_d'] as num?)?.toInt(),
   minNozzleDiameter: json['min_nozzle_diameter'] as num?,
   minPrintTemperature: (json['min_print_temperature'] as num?)?.toInt(),
   maxPrintTemperature: (json['max_print_temperature'] as num?)?.toInt(),
@@ -903,8 +903,8 @@ Map<String, dynamic> _$OpenPrintTagMainDataToJson(
       .toList(),
   'density': instance.density,
   'filament_diameter': instance.filamentDiameter,
-  'shore_hardness_a': instance.shoreHardnessA,
-  'shore_hardness_d': instance.shoreHardnessD,
+  'hardness_shore_a': instance.hardnessShoreA,
+  'hardness_shore_d': instance.hardnessShoreD,
   'min_nozzle_diameter': instance.minNozzleDiameter,
   'min_print_temperature': instance.minPrintTemperature,
   'max_print_temperature': instance.maxPrintTemperature,
@@ -1001,6 +1001,7 @@ const _$TagsEnumEnumMap = {
   TagsEnum.radiation_shielding: 'radiation_shielding',
   TagsEnum.high_temperature: 'high_temperature',
   TagsEnum.high_speed: 'high_speed',
+  TagsEnum.uv_resistant: 'uv_resistant',
   TagsEnum.esd_safe: 'esd_safe',
   TagsEnum.conductive: 'conductive',
   TagsEnum.emi_shielding: 'emi_shielding',
@@ -1008,6 +1009,7 @@ const _$TagsEnumEnumMap = {
   TagsEnum.water_soluble: 'water_soluble',
   TagsEnum.ipa_soluble: 'ipa_soluble',
   TagsEnum.limonene_soluble: 'limonene_soluble',
+  TagsEnum.acetone_soluble: 'acetone_soluble',
   TagsEnum.low_outgassing: 'low_outgassing',
   TagsEnum.matte: 'matte',
   TagsEnum.silk: 'silk',

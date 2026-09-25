@@ -121,13 +121,12 @@ void main() {
     });
 
     test('serializes and deserializes colors from JSON hex format', () async {
-      final OpenPrintTagMainData mainData = OpenPrintTagMainData.fromJson(
-        <String, dynamic>{
-          'material_class': 'FFF',
-          'material_type': 'PLA',
-          'primary_color': '#ff00007f',
-        },
-      );
+      final OpenPrintTagMainData mainData =
+          OpenPrintTagMainData.fromJson(<String, dynamic>{
+            'material_class': 'FFF',
+            'material_type': 'PLA',
+            'primary_color': '#ff00007f',
+          });
 
       expect(mainData.primaryColor!.length, equals(4));
       expect(mainData.primaryColor![3], equals(0x7F));

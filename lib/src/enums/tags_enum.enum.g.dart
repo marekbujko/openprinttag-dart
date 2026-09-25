@@ -108,6 +108,13 @@ enum TagsEnum {
     implies: null,
     hints: null,
   ),
+  uv_resistant(
+    key: 73,
+    name: 'UV resistant',
+    category: TagCategoriesEnum.physical,
+    implies: null,
+    hints: null,
+  ),
   esd_safe(
     key: 10,
     name: 'ESD safe',
@@ -153,6 +160,13 @@ enum TagsEnum {
   limonene_soluble(
     key: 15,
     name: 'Limonene soluble',
+    category: TagCategoriesEnum.chemical,
+    implies: null,
+    hints: null,
+  ),
+  acetone_soluble(
+    key: 74,
+    name: 'Acetone soluble',
     category: TagCategoriesEnum.chemical,
     implies: null,
     hints: null,

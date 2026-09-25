@@ -11,11 +11,11 @@ update-data:
 	@echo "Updating submodule from upstream..."
 	git submodule update --remote --merge
 	@echo "Rebuilding generated files..."
-	dart run build_runner build --delete-conflicting-outputs
+	dart run build_runner build
 	@echo "Done! Check git status and commit changes."
 
 build:
-	dart run build_runner build --delete-conflicting-outputs
+	dart run build_runner build
 
 test:
 	dart test

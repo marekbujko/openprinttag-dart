@@ -121,10 +121,9 @@ abstract class EnumFieldBase extends Field {
          for (MapEntry<int, String> e in itemsByKey.entries) e.value: e.key,
        };
 
-  String keyToValue(int key) {
-    return itemsByKey[key] ??
-        (throw ArgumentError('Unknown enum key $key for field $name'));
-  }
+  // ponytail: unknown keys (newer data definitions) decode to null and are
+  // dropped on re-encode; keep raw keys if round-trip fidelity matters.
+  String? keyToValue(int key) => itemsByKey[key];
 
   int valueToKey(String value) {
     final int? enumKey = itemsByName[value];
@@ -144,10 +143,7 @@ class EnumField extends EnumFieldBase {
   }) : super(type: FieldType.enumeration);
 
   @override
-  String decode(CborValue data) {
-    final int key = (data as CborSmallInt).value;
-    return keyToValue(key);
-  }
+  String? decode(CborValue data) => keyToValue((data as CborSmallInt).value);
 
   @override
   CborValue encode(dynamic data) {
@@ -170,10 +166,10 @@ class EnumArrayField extends EnumFieldBase {
   @override
   List<String> decode(CborValue data) {
     final CborList list = data as CborList;
-    return list.map((CborValue item) {
-      final int key = (item as CborSmallInt).value;
-      return keyToValue(key);
-    }).toList();
+    return list
+        .map((CborValue item) => keyToValue((item as CborSmallInt).value))
+        .nonNulls
+        .toList();
   }
 
   @override

@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.3.0
+
+### Breaking
+- **Data submodule update**: Updated to OpenPrintTag data definitions `86c0b75`
+  - `shoreHardnessA` / `shoreHardnessD` renamed to `hardnessShoreA` / `hardnessShoreD` (`hardness_shore_a` / `hardness_shore_d`), no longer FFF-specific
+  - Keys 61 and 62 (the withdrawn `filament_diameter_v2` / `min_nozzle_diameter_v2` µm fields, never released here) are reserved as deprecated and skipped by `FieldsManager`
+
+### Added
+- **New tags**: `uv_resistant` (73) and `acetone_soluble` (74) in `TagsEnum`
+- **Default material properties**: `MaterialTypeEnum.defaultProperties` (`Map<String, num>?`) generated from upstream `default_properties` (PLA, PETG, TPU, ABS, ASA, PC, PP, HIPS, PET, PVB)
+
+### Fixed
+- **Forward-compatible enum decoding**: Unknown enum keys (e.g. `tags` or `certifications` values added in newer OpenPrintTag data definitions) no longer throw `ArgumentError` and fail the whole payload decode. `EnumField` decodes an unknown key as `null`, `EnumArrayField` skips unknown keys. Unknown enum values are not preserved on re-encode.
+
+### Changed
+- **Code generation**: YAML maps and lists mixing `int` and `double` values are now typed as `num` instead of `Object?`
+- **Makefile**: dropped the `--delete-conflicting-outputs` flag removed in build_runner 2.15
+- **Test fixture**: `05_data.bin` (unknown enum items and unknown fields) added from upstream
+
 ## 0.2.5
 
 ### Added

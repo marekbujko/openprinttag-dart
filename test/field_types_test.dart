@@ -175,7 +175,7 @@ void main() {
       expect(field.decode(const CborSmallInt(10)), equals('FLEX'));
     });
 
-    test('validates unknown values', () {
+    test('validates unknown values on encode', () {
       final EnumField field = EnumField(
         key: 4,
         name: 'material',
@@ -183,7 +183,16 @@ void main() {
       );
 
       expect(() => field.encode('UNKNOWN'), throwsArgumentError);
-      expect(() => field.decode(const CborSmallInt(99)), throwsArgumentError);
+    });
+
+    test('decodes unknown key as null', () {
+      final EnumField field = EnumField(
+        key: 4,
+        name: 'material',
+        itemsByKey: enumItems,
+      );
+
+      expect(field.decode(const CborSmallInt(99)), isNull);
     });
 
     test('round-trip preserves value', () {
@@ -247,7 +256,7 @@ void main() {
       expect(field.decode(CborList(<CborValue>[])), isEmpty);
     });
 
-    test('validates all items in array', () {
+    test('validates all items in array on encode', () {
       final EnumArrayField field = EnumArrayField(
         key: 5,
         name: 'tags',
@@ -259,11 +268,25 @@ void main() {
         () => field.encode(<String>['FLEXIBLE', 'INVALID']),
         throwsArgumentError,
       );
+    });
+
+    test('decodes array skipping unknown keys', () {
+      final EnumArrayField field = EnumArrayField(
+        key: 5,
+        name: 'tags',
+        itemsByKey: tagItems,
+        maxLength: 16,
+      );
+
       expect(
-        () => field.decode(
-          CborList(<CborValue>[const CborSmallInt(0), const CborSmallInt(99)]),
+        field.decode(
+          CborList(<CborValue>[
+            const CborSmallInt(0),
+            const CborSmallInt(99),
+            const CborSmallInt(1),
+          ]),
         ),
-        throwsArgumentError,
+        equals(<String>['FLEXIBLE', 'SUPPORT']),
       );
     });
 

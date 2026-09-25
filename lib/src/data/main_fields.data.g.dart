@@ -190,23 +190,11 @@ const List<Map<String, Object?>> mainFields = const [
     'name': 'filament_diameter',
     'type': 'number',
     'unit': 'mm',
-    'example': 2.75,
+    'example': 2.85,
     'category': 'fff',
   },
-  {
-    'key': 31,
-    'name': 'shore_hardness_a',
-    'type': 'int',
-    'example': 95,
-    'category': 'fff',
-  },
-  {
-    'key': 32,
-    'name': 'shore_hardness_d',
-    'type': 'int',
-    'example': 30,
-    'category': 'fff',
-  },
+  {'key': 31, 'name': 'hardness_shore_a', 'type': 'int', 'example': 95},
+  {'key': 32, 'name': 'hardness_shore_d', 'type': 'int', 'example': 30},
   {
     'key': 33,
     'name': 'min_nozzle_diameter',
@@ -376,4 +364,6 @@ const List<Map<String, Object?>> mainFields = const [
     'example': 480,
     'category': 'fff',
   },
+  {'key': 61, 'deprecated': true},
+  {'key': 62, 'deprecated': true},
 ];

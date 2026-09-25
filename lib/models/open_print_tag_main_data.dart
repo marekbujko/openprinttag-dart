@@ -144,11 +144,11 @@ class OpenPrintTagMainData {
   @JsonKey(name: 'filament_diameter')
   final num? filamentDiameter;
 
-  @JsonKey(name: 'shore_hardness_a')
-  final int? shoreHardnessA;
+  @JsonKey(name: 'hardness_shore_a')
+  final int? hardnessShoreA;
 
-  @JsonKey(name: 'shore_hardness_d')
-  final int? shoreHardnessD;
+  @JsonKey(name: 'hardness_shore_d')
+  final int? hardnessShoreD;
 
   @JsonKey(name: 'min_nozzle_diameter')
   final num? minNozzleDiameter;
@@ -251,8 +251,8 @@ class OpenPrintTagMainData {
     this.certifications,
     this.density,
     this.filamentDiameter,
-    this.shoreHardnessA,
-    this.shoreHardnessD,
+    this.hardnessShoreA,
+    this.hardnessShoreD,
     this.minNozzleDiameter,
     this.minPrintTemperature,
     this.maxPrintTemperature,

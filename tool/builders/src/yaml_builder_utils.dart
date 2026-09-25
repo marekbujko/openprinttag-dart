@@ -227,13 +227,8 @@ class YamlBuilderUtils {
       return _listOf(_nullableObject);
     }
 
-    final Reference candidate = inferTypeReference(nonNullItems.first);
-    final bool hasMixedTypes = nonNullItems
-        .skip(1)
-        .map(inferTypeReference)
-        .any((Reference ref) => !referencesEqual(candidate, ref));
-
-    if (hasMixedTypes) {
+    final Reference? candidate = _commonType(nonNullItems);
+    if (candidate == null) {
       return _listOf(_nullableObject);
     }
 
@@ -269,15 +264,10 @@ class YamlBuilderUtils {
       );
     }
 
-    final Reference candidate = inferTypeReference(nonNullValues.first);
-    final bool hasMixedTypes = nonNullValues
-        .skip(1)
-        .map(inferTypeReference)
-        .any((Reference ref) => !referencesEqual(candidate, ref));
-
+    final Reference? candidate = _commonType(nonNullValues);
     final bool hasNulls = nonNullValues.length != values.length;
     final Reference valueType;
-    if (hasMixedTypes) {
+    if (candidate == null) {
       valueType = _nullableObject;
     } else if (hasNulls) {
       valueType = makeNullable(candidate);
@@ -290,6 +280,25 @@ class YamlBuilderUtils {
       valueType: valueType,
     );
   }
+
+  /// Common type of [values], widening int/double to num; null when mixed.
+  static Reference? _commonType(Iterable<dynamic> values) {
+    Reference? common;
+    for (final Reference ref in values.map(inferTypeReference)) {
+      if (common == null || referencesEqual(common, ref)) {
+        common = ref;
+      } else if (_isNumeric(common) && _isNumeric(ref)) {
+        common = _type(symbol: 'num');
+      } else {
+        return null;
+      }
+    }
+    return common;
+  }
+
+  static bool _isNumeric(Reference ref) =>
+      ref.url == null &&
+      const <String>{'int', 'double', 'num'}.contains(ref.symbol);
 
   static TypeReference _listOf(Reference elementType) {
     return TypeReference(

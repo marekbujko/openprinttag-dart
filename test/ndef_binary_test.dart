@@ -30,6 +30,20 @@ void main() {
       await _testBinaryFile('test/fixtures/04_data.bin', parser);
     });
 
+    test(
+      '05_data.bin: skips unknown enum items, keeps unknown fields',
+      () async {
+        final OpenPrintTagPayload payload = await _testBinaryFile(
+          'test/fixtures/05_data.bin',
+          parser,
+        );
+        expect(payload.data.main!.tags, <TagsEnum>[TagsEnum.glitter]);
+        expect(payload.unknownFields!.main, <String, String>{
+          '19ffff': '6474657374',
+        });
+      },
+    );
+
     test('loads and parses unknown_data_1.bin', () async {
       await _testBinaryFile('test/fixtures/unknown_data_1.bin', parser);
     });
@@ -82,7 +96,10 @@ void main() {
   });
 }
 
-Future<void> _testBinaryFile(String filePath, OpenPrintTagParser parser) async {
+Future<OpenPrintTagPayload> _testBinaryFile(
+  String filePath,
+  OpenPrintTagParser parser,
+) async {
   final File file = File(filePath);
   final Uint8List bytes = await file.readAsBytes();
 
@@ -108,6 +125,7 @@ Future<void> _testBinaryFile(String filePath, OpenPrintTagParser parser) async {
   print('✅ Successfully decoded\n');
 
   _inspectData(payload);
+  return payload;
 }
 
 void _inspectData(OpenPrintTagPayload payload) {
