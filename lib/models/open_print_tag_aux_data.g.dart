@@ -24,7 +24,8 @@ abstract class _$OpenPrintTagAuxDataCWProxy {
   OpenPrintTagAuxData purchaseCurrency(String? purchaseCurrency);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `OpenPrintTagAuxData(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OpenPrintTagAuxData(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -82,14 +83,15 @@ class _$OpenPrintTagAuxDataCWProxyImpl implements _$OpenPrintTagAuxDataCWProxy {
   OpenPrintTagAuxData purchaseCurrency(String? purchaseCurrency) =>
       call(purchaseCurrency: purchaseCurrency);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `OpenPrintTagAuxData(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `OpenPrintTagAuxData(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// OpenPrintTagAuxData(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   OpenPrintTagAuxData call({
     Object? consumedWeight = const $CopyWithPlaceholder(),
     Object? workgroup = const $CopyWithPlaceholder(),

@@ -14,7 +14,8 @@ abstract class _$UnknownFieldsCWProxy {
   UnknownFields aux(UnknownFieldsRegion? aux);
 
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UnknownFields(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UnknownFields(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
@@ -43,14 +44,15 @@ class _$UnknownFieldsCWProxyImpl implements _$UnknownFieldsCWProxy {
   @override
   UnknownFields aux(UnknownFieldsRegion? aux) => call(aux: aux);
 
-  @override
   /// Creates a new instance with the provided field values.
-  /// Passing `null` to a nullable field nullifies it, while `null` for a non-nullable field is ignored. To update a single field use `UnknownFields(...).copyWith.fieldName(value)`.
+  /// Omitted fields keep their values; explicit `null` clears nullable fields.
+  /// The public API rejects `null` for non-nullable fields. To update a single field use `UnknownFields(...).copyWith.fieldName(value)`.
   ///
   /// Example:
   /// ```dart
   /// UnknownFields(...).copyWith(id: 12, name: "My name")
   /// ```
+  @override
   UnknownFields call({
     Object? meta = const $CopyWithPlaceholder(),
     Object? main = const $CopyWithPlaceholder(),

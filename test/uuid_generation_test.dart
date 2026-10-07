@@ -139,7 +139,7 @@ void main() {
           '1aaca54a-431f-5601-adf5-85dd018f487f';
       const String expectedPackageUuid = '7ed3ce83-764d-56de-bdcd-dc5226a0efd1';
       const String expectedInstanceUuid =
-          'daeec88a-be54-5138-adb2-e88bde443821';
+          'bf63e92d-9ca5-53d7-9fab-ffdd0240c585';
 
       final String? brandUuid = OpenPrintTagUuidGenerator.buildBrandUuid(
         brandName,
@@ -153,7 +153,6 @@ void main() {
         gtin,
       );
       final String? instanceUuid = OpenPrintTagUuidGenerator.buildInstanceUuid(
-        brandUuid,
         nfcUidBytes,
       );
 

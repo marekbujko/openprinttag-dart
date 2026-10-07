@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.4.0
+
+### Breaking
+- **Instance UUID derivation**: `OpenPrintTagUuidGenerator.buildInstanceUuid(nfcUidBytes)` no longer takes `brandUuid`, derivation is `UUIDv5(N, nfc_tag_uid)` per the spec change from November 2025 ([OpenPrintTag/openprinttag-specification#85](https://github.com/OpenPrintTag/openprinttag-specification/pull/85))
+
+### Changed
+- **UUIDv5 from bytes**: `OpenPrintTagUuidGenerator` uses `Uuid.v5FromBytes` from `uuid` instead of a custom SHA1 implementation, `crypto` dependency removed
+- **Dependencies**: `uuid` ^4.6.0, `copy_with_extension` / `copy_with_extension_gen` ^18.0.0, dev dependencies updated to latest
+- **Code generation**: `analyzer` constrained to `<14.5.0`, `build_runner` 2.16.1 fails to build with analyzer 14.5.0
+
 ## 0.3.0
 
 ### Breaking

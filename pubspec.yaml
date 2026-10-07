@@ -1,7 +1,7 @@
 name: open_print_tag
 description: Encode and decode OpenPrintTag data to/from CBOR. Stores material
   info like type, temperatures, brand, and more.
-version: 0.3.0
+version: 0.4.0
 repository: https://github.com/OpenPrintTag/openprinttag-dart
 environment:
   sdk: ^3.9.2
@@ -9,20 +9,21 @@ environment:
 dependencies:
   cbor: ^6.5.1
   convert: ^3.1.2
-  copy_with_extension: ^15.0.1
-  crypto: ^3.0.7
+  copy_with_extension: ^18.0.0
   ieee754: ^1.0.3
   json_annotation: ^4.12.0
-  uuid: ^4.5.3
+  uuid: ^4.6.0
 
 dev_dependencies:
-  build: ^4.0.6
-  build_runner: ^2.15.0
-  code_builder: ^4.11.1
-  copy_with_extension_gen: ^15.0.1
-  dart_style: ^3.1.9
-  json_serializable: ^6.14.0
+  # build_runner 2.16.1 uses AnalysisOptionsImpl.contextFeatures, removed in analyzer 14.5.0
+  analyzer: '>=14.4.0 <14.5.0'
+  build: ^4.0.11
+  build_runner: ^2.16.1
+  code_builder: ^4.12.0
+  copy_with_extension_gen: ^18.0.0
+  dart_style: ^3.1.13
+  json_serializable: ^6.14.1
   lints: ^6.1.0
   ndef: ^0.4.0
-  test: ^1.31.1
-  yaml: ^3.1.3
+  test: ^1.32.0
+  yaml: ^3.1.4
